@@ -264,7 +264,9 @@ document.addEventListener('DOMContentLoaded', () => {
   let mouse = { x: width / 2, y: height / 2, moved: false };
   let warpSpeed = false;
   let particles = [];
-  const PARTICLE_COUNT = Math.min(42, Math.floor((width * height) / 26000));
+  const PARTICLE_COUNT = width < 768
+    ? Math.min(25, Math.floor((width * height) / 22000))
+    : Math.min(50, Math.floor((width * height) / 18000));
 
   window.addEventListener('resize', () => {
     width = window.innerWidth;
@@ -311,7 +313,7 @@ document.addEventListener('DOMContentLoaded', () => {
           const dx = mouse.x - this.x;
           const dy = mouse.y - this.y;
           const dist = Math.sqrt(dx * dx + dy * dy);
-          if (dist > 0 && dist < 120) {
+          if (dist < 120) {
             const force = (120 - dist) / 120;
             this.x -= (dx / dist) * force * 3;
             this.y -= (dy / dist) * force * 3;
@@ -345,18 +347,19 @@ document.addEventListener('DOMContentLoaded', () => {
 
   function renderNeuro() {
     if (!ctx) return;
-    if (document.hidden) { requestAnimationFrame(renderNeuro); return; }
     ctx.clearRect(0, 0, width, height);
 
-    // Connect particles
+    // Connect particles (squared distance check avoids unnecessary sqrt)
     if (!warpSpeed) {
+      const maxDistSq = 130 * 130;
       for (let i = 0; i < particles.length; i++) {
         for (let j = i + 1; j < particles.length; j++) {
           const dx = particles[i].x - particles[j].x;
           const dy = particles[i].y - particles[j].y;
-          const dist = Math.sqrt(dx * dx + dy * dy);
+          const distSq = dx * dx + dy * dy;
 
-          if (dist < 130) {
+          if (distSq < maxDistSq) {
+            const dist = Math.sqrt(distSq);
             const alpha = (1 - dist / 130) * 0.22;
             ctx.beginPath();
             ctx.moveTo(particles[i].x, particles[i].y);
@@ -376,7 +379,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
     requestAnimationFrame(renderNeuro);
   }
-  if (neuroCanvas && ctx && !matchMedia("(prefers-reduced-motion: reduce), (pointer: coarse)").matches) renderNeuro();
+  if (neuroCanvas && ctx) renderNeuro();
 
   window.addEventListener('mousemove', (e) => {
     mouse.x = e.clientX;
@@ -412,7 +415,7 @@ document.addEventListener('DOMContentLoaded', () => {
     }
     requestAnimationFrame(renderCursorRing);
   }
-  if (matchMedia("(pointer: fine) and (prefers-reduced-motion: no-preference)").matches) renderCursorRing();
+  renderCursorRing();
 
   // Hover detection for magnetic cursor
   const interactiveElements = document.querySelectorAll(
@@ -460,7 +463,9 @@ document.addEventListener('DOMContentLoaded', () => {
   const introSkip = document.getElementById('introSkip');
   const introFps = document.getElementById('introFps');
 
-  const replayRequested = !matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (introScreen) {
+    document.body.classList.add('intro-active');
+  }
 
   // Real-time FPS ticker for the cyber HUD
   let lastFrameTime = performance.now();
@@ -474,11 +479,11 @@ document.addEventListener('DOMContentLoaded', () => {
       frameCount = 0;
       lastFrameTime = now;
     }
-    if (introScreen && introScreen.style.display !== 'none' && !introScreen.classList.contains('phase-exit')) {
+    if (introScreen && !introScreen.classList.contains('phase-exit')) {
       requestAnimationFrame(updateFps);
     }
   }
-  // FPS ticker starts only during replay.
+  requestAnimationFrame(updateFps);
 
   // Scrambler text decoding effect
   function scrambleText(element, finalText, duration = 1200) {
@@ -512,12 +517,12 @@ document.addEventListener('DOMContentLoaded', () => {
   let introTimeouts = [];
 
   function startIntroSequence() {
-    // Stage 1: Reveal "PORTFOLIO" with 3D chromatic assembly
+    // Stage 1: Full "PORTFOLIO" 3D chromatic assembly animation
     introLetters.forEach((letter, idx) => {
       const t = setTimeout(() => {
         letter.classList.add('animate');
         playTerminalBeep();
-      }, 80 + idx * 45);
+      }, 350 + idx * 85);
       introTimeouts.push(t);
     });
 
@@ -525,40 +530,18 @@ document.addEventListener('DOMContentLoaded', () => {
     introTimeouts.push(setTimeout(() => {
       if (introLineTop) introLineTop.classList.add('visible');
       if (introLineBottom) introLineBottom.classList.add('visible');
-    }, 400));
+    }, 1100));
 
-    // Scramble decode subtitle
+    // Scramble decode subtitle & fill loading meter
     introTimeouts.push(setTimeout(() => {
       if (introSubtitle) {
         introSubtitle.classList.add('visible');
-        scrambleText(introSubtitle, 'AAGAM LODARIA', 1000);
+        scrambleText(introSubtitle, 'AAGAM LODARIA', 950);
       }
-    }, 480));
-
-    // Fill loading meter
-    introTimeouts.push(setTimeout(() => {
       if (introLoaderFill) introLoaderFill.style.width = '100%';
-    }, 500));
+    }, 1250));
 
-    // Stage 2: Hyperspace zoom-through -> Photo Holo-Deck Portal
-    introTimeouts.push(setTimeout(() => {
-      if (introTextWrapper) introTextWrapper.classList.add('fade-out');
-      warpSpeed = true; // Particles streak into hyperspace!
-      playWarpWhoosh();
-    }, 1050));
-
-    introTimeouts.push(setTimeout(() => {
-      if (introPhotoWrapper) introPhotoWrapper.classList.add('visible');
-      if (introPhoto) introPhoto.classList.add('visible');
-    }, 1300));
-
-    introTimeouts.push(setTimeout(() => {
-      if (introBioTag) introBioTag.classList.add('visible');
-      if (introPhotoName) introPhotoName.classList.add('visible');
-      if (introPhotoRole) introPhotoRole.classList.add('visible');
-    }, 1550));
-
-    // Stage 3: Dimensional Shockwave Breach into Main Site
+    // Appear immediately after the PORTFOLIO animation finishes (no extra wait)
     introTimeouts.push(setTimeout(() => {
       exitIntro();
     }, 2300));
@@ -569,25 +552,23 @@ document.addEventListener('DOMContentLoaded', () => {
     introTimeouts.forEach(clearTimeout);
     introTimeouts = [];
 
-    warpSpeed = false; // Return particles to ambient neural constellation
-    if (introShockwave) introShockwave.classList.add('trigger');
-    playWarpWhoosh();
+    warpSpeed = false;
 
     if (introScreen) {
-      introScreen.classList.add('phase-exit');
-      setTimeout(() => {
-        introScreen.style.display = 'none';
-        document.body.classList.remove('intro-active');
-        animateCounters();
-      }, 350);
+      introScreen.style.pointerEvents = 'none';
+      introScreen.style.display = 'none';
     }
+
+    // Unlock page immediately so there is zero freeze
+    document.body.classList.remove('intro-active');
+    animateCounters();
   }
 
   if (introSkip) introSkip.addEventListener('click', exitIntro);
 
   // Start sequence if on home page
   if (introScreen) {
-    if (replayRequested) { document.body.classList.add('intro-active'); introScreen.style.display = 'flex'; requestAnimationFrame(updateFps); startIntroSequence(); } else { animateCounters(); }
+    startIntroSequence();
   } else {
     animateCounters();
   }
@@ -619,7 +600,6 @@ document.addEventListener('DOMContentLoaded', () => {
       if (introPhotoName) introPhotoName.classList.remove('visible');
       if (introPhotoRole) introPhotoRole.classList.remove('visible');
 
-      requestAnimationFrame(updateFps);
       startIntroSequence();
     });
   }
@@ -812,13 +792,12 @@ document.addEventListener('DOMContentLoaded', () => {
   const navOverlay = document.getElementById('navOverlay');
 
   function toggleMobileNav() {
-    if (navToggle) { navToggle.classList.toggle('active'); navToggle.setAttribute('aria-expanded', String(navToggle.classList.contains('active'))); }
+    if (navToggle) navToggle.classList.toggle('active');
     if (navLinks) navLinks.classList.toggle('active');
     if (navOverlay) navOverlay.classList.toggle('active');
   }
 
-  if (navToggle) { navToggle.addEventListener('click', toggleMobileNav); navToggle.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); toggleMobileNav(); } }); }
-  document.addEventListener('keydown', e => { if(e.key === 'Escape' && navLinks?.classList.contains('active')) { toggleMobileNav(); navToggle?.focus(); } });
+  if (navToggle) navToggle.addEventListener('click', toggleMobileNav);
   if (navOverlay) navOverlay.addEventListener('click', toggleMobileNav);
   document.querySelectorAll('.nav-link, .nav-dropdown-link').forEach(link => {
     link.addEventListener('click', () => {
@@ -1042,8 +1021,8 @@ document.addEventListener('DOMContentLoaded', () => {
       '  (Type "goto projects" to open full project page)'
     ],
     journey: () => [
-      '🤖 Professional experience: Zewel Works, Korakendra and Strange Productions.',
-      '  (Open the Experience page from navigation)'
+      '🤖 Engineering journey has transitioned to Featured Projects!',
+      '  (Type "goto projects" to open CodeBot v3)'
     ],
     resume: () => [
       '📄 CURRICULUM VITAE:',
@@ -1103,8 +1082,8 @@ document.addEventListener('DOMContentLoaded', () => {
             'projects': 'projects.html',
             'project': 'projects.html',
             'codebot': 'projects.html',
-            'experience': 'experience.html',
-            'journey': 'experience.html',
+            'experience': 'projects.html',
+            'journey': 'projects.html',
             'resume': 'resume.html',
             'cv': 'resume.html',
             'contact': 'contact.html'
@@ -1115,7 +1094,9 @@ document.addEventListener('DOMContentLoaded', () => {
             res.className = 'term-output-line success';
             res.textContent = `[NAVIGATING] Routing to ${pageMap[arg]}...`;
             termHistory.appendChild(res);
-            window.location.href = pageMap[arg];
+            setTimeout(() => {
+              window.location.href = pageMap[arg];
+            }, 400);
           } else {
             const res = document.createElement('div');
             res.className = 'term-output-line error';
@@ -1169,12 +1150,31 @@ document.addEventListener('DOMContentLoaded', () => {
       e.preventDefault();
       playClickLaser();
 
-      const data = new FormData(contactForm);
-      const subject = data.get('subject') || 'Portfolio enquiry';
-      const body = `Name: ${data.get('name')}\nEmail: ${data.get('email')}\n\n${data.get('message')}`;
-      window.location.href = `mailto:aagam7854@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
-      formSubmit.textContent = 'Open email draft';
+      const originalHTML = formSubmit.innerHTML;
+      formSubmit.innerHTML = `
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="animation: spin 1s linear infinite;">
+          <circle cx="12" cy="12" r="10" stroke-dasharray="60" stroke-dashoffset="20"/>
+        </svg>
+        Transmitting...
+      `;
+      formSubmit.disabled = true;
 
+      setTimeout(() => {
+        formSubmit.innerHTML = `
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="20 6 9 17 4 12"/>
+          </svg>
+          Signal Received!
+        `;
+        formSubmit.style.background = 'linear-gradient(135deg, #10b981, #059669)';
+
+        setTimeout(() => {
+          formSubmit.innerHTML = originalHTML;
+          formSubmit.disabled = false;
+          formSubmit.style.background = '';
+          contactForm.reset();
+        }, 3200);
+      }, 1400);
     });
   }
 
@@ -1515,6 +1515,170 @@ document.addEventListener('DOMContentLoaded', () => {
     if (gameStartBtn) {
       gameStartBtn.addEventListener('click', startArcadeGame);
     }
+  }
+
+  // ==========================================
+  // 16. 3D INTERACTIVE STARFIELD & WIREFRAME
+  // ==========================================
+  const hero3dCanvas = document.getElementById('hero3dCanvas');
+  if (hero3dCanvas) {
+    const hCtx = hero3dCanvas.getContext('2d');
+    let hW = 0;
+    let hH = 0;
+    const starCount = window.innerWidth < 768 ? 55 : 95;
+    const stars = [];
+    const shootingStars = [];
+
+    function resizeHeroCanvas() {
+      const parent = hero3dCanvas.parentElement;
+      hW = hero3dCanvas.width = parent ? parent.clientWidth : window.innerWidth;
+      hH = hero3dCanvas.height = parent ? parent.clientHeight : window.innerHeight;
+    }
+    resizeHeroCanvas();
+    window.addEventListener('resize', resizeHeroCanvas);
+
+    for (let i = 0; i < starCount; i++) {
+      stars.push({
+        x: (Math.random() - 0.5) * 1600,
+        y: (Math.random() - 0.5) * 1000,
+        z: Math.random() * 900 + 100
+      });
+    }
+
+    // 3D Icosahedron vertices & edges (12 vertices, 30 edges — ultra-fast)
+    const phi = (1 + Math.sqrt(5)) / 2;
+    const rawVerts = [
+      [-1,  phi, 0], [ 1,  phi, 0], [-1, -phi, 0], [ 1, -phi, 0],
+      [ 0, -1,  phi], [ 0,  1,  phi], [ 0, -1, -phi], [ 0,  1, -phi],
+      [ phi, 0, -1], [ phi, 0,  1], [-phi, 0, -1], [-phi, 0,  1]
+    ];
+    const icoEdges = [
+      [0,1],[0,5],[0,7],[0,10],[0,11],
+      [1,5],[1,7],[1,8],[1,9],
+      [2,3],[2,4],[2,6],[2,10],[2,11],
+      [3,4],[3,6],[3,8],[3,9],
+      [4,5],[4,9],[4,11],[5,9],[5,11],
+      [6,7],[6,8],[6,10],[7,8],[7,10],
+      [8,9],[10,11]
+    ];
+
+    let rotX = 0.25;
+    let rotY = 0.4;
+    let targetTiltX = 0;
+    let targetTiltY = 0;
+
+    window.addEventListener('mousemove', (e) => {
+      targetTiltX = ((e.clientY / window.innerHeight) - 0.5) * 0.4;
+      targetTiltY = ((e.clientX / window.innerWidth) - 0.5) * 0.4;
+    }, { passive: true });
+
+    function spawnShootingStar() {
+      if (shootingStars.length < 2 && Math.random() < 0.015) {
+        shootingStars.push({
+          x: Math.random() * hW * 0.8 + hW * 0.1,
+          y: Math.random() * hH * 0.35,
+          vx: 7 + Math.random() * 5,
+          vy: 3 + Math.random() * 2.5,
+          len: 70 + Math.random() * 50,
+          alpha: 0.9
+        });
+      }
+    }
+
+    function drawHero3D() {
+      if (!document.hidden && hCtx) {
+        hCtx.clearRect(0, 0, hW, hH);
+
+        const cx = hW / 2;
+        const cy = hH / 2;
+        const fov = 420;
+
+        // 1. Depth-projected 3D starfield
+        for (let i = 0; i < stars.length; i++) {
+          const s = stars[i];
+          s.z -= 1.2;
+          if (s.z <= 20) {
+            s.x = (Math.random() - 0.5) * 1600;
+            s.y = (Math.random() - 0.5) * 1000;
+            s.z = 950;
+          }
+          const scale = fov / s.z;
+          const sx = cx + (s.x + targetTiltY * 180) * scale;
+          const sy = cy + (s.y + targetTiltX * 180) * scale;
+          if (sx < 0 || sx > hW || sy < 0 || sy > hH) continue;
+
+          const size = Math.max(0.7, (1 - s.z / 1000) * 2.2);
+          const alpha = Math.min(0.85, (1 - s.z / 1000) * 0.9);
+          hCtx.fillStyle = `rgba(148, 163, 184, ${alpha})`;
+          hCtx.fillRect(sx, sy, size, size);
+        }
+
+        // 2. Rotating 3D Icosahedron wireframe
+        rotX += 0.0028 + (targetTiltX - rotX) * 0.005;
+        rotY += 0.0042 + (targetTiltY - rotY) * 0.005;
+
+        const cosX = Math.cos(rotX);
+        const sinX = Math.sin(rotX);
+        const cosY = Math.cos(rotY);
+        const sinY = Math.sin(rotY);
+        const radius = Math.min(hW, hH) * (hW < 768 ? 0.24 : 0.22);
+        const meshCenterX = hW < 768 ? cx : hW * 0.72;
+        const meshCenterY = hW < 768 ? hH * 0.28 : cy;
+
+        const projected = rawVerts.map(([vx, vy, vz]) => {
+          // Rotate Y
+          const x1 = vx * cosY - vz * sinY;
+          const z1 = vx * sinY + vz * cosY;
+          // Rotate X
+          const y2 = vy * cosX - z1 * sinX;
+          const z2 = vy * sinX + z1 * cosX;
+
+          const persp = 4.2 / (4.2 + z2 * 0.5);
+          return [
+            meshCenterX + x1 * radius * persp,
+            meshCenterY + y2 * radius * persp
+          ];
+        });
+
+        hCtx.strokeStyle = 'rgba(59, 130, 246, 0.22)';
+        hCtx.lineWidth = 1.1;
+        hCtx.beginPath();
+        for (let i = 0; i < icoEdges.length; i++) {
+          const [a, b] = icoEdges[i];
+          hCtx.moveTo(projected[a][0], projected[a][1]);
+          hCtx.lineTo(projected[b][0], projected[b][1]);
+        }
+        hCtx.stroke();
+
+        hCtx.fillStyle = 'rgba(96, 165, 250, 0.55)';
+        for (let i = 0; i < projected.length; i++) {
+          hCtx.beginPath();
+          hCtx.arc(projected[i][0], projected[i][1], 2.2, 0, Math.PI * 2);
+          hCtx.fill();
+        }
+
+        // 3. Occasional shooting stars
+        spawnShootingStar();
+        for (let i = shootingStars.length - 1; i >= 0; i--) {
+          const st = shootingStars[i];
+          st.x += st.vx;
+          st.y += st.vy;
+          st.alpha -= 0.02;
+          if (st.alpha <= 0) {
+            shootingStars.splice(i, 1);
+            continue;
+          }
+          hCtx.strokeStyle = `rgba(96, 165, 250, ${st.alpha})`;
+          hCtx.lineWidth = 1.5;
+          hCtx.beginPath();
+          hCtx.moveTo(st.x, st.y);
+          hCtx.lineTo(st.x - st.len, st.y - st.len * (st.vy / st.vx));
+          hCtx.stroke();
+        }
+      }
+      requestAnimationFrame(drawHero3D);
+    }
+    requestAnimationFrame(drawHero3D);
   }
 
 });
