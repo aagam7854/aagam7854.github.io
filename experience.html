@@ -3,25 +3,67 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Aagam Lodaria — Engineering Experience, Timeline & Journey.">
-  <title>Experience — Aagam Lodaria</title>
+  <meta name="description" content="Professional Experience of Aagam Lodaria — Software Developer, Data Analyst, E-commerce Specialist & Creative Technologist at Zewel Works, Korakendra Grounds, and Strange Productions.">
+  <meta name="keywords" content="Aagam Lodaria, Professional Experience, Software Developer, Data Analyst, Web Developer, E-commerce Management, Zewel Works, Korakendra Grounds, Strange Productions">
+  <meta name="author" content="Aagam Lodaria">
+  <title>Experience — Aagam Lodaria | Software Developer, Data Analyst &amp; Creative Technologist</title>
   <link rel="stylesheet" href="style.css">
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⚡</text></svg>">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "ProfilePage",
+    "name": "Professional Experience — Aagam Lodaria",
+    "mainEntity": {
+      "@type": "Person",
+      "name": "Aagam Lodaria",
+      "jobTitle": ["Software Developer", "Data Analyst", "Web Developer", "E-commerce & Creative Technologist"],
+      "worksFor": [
+        {
+          "@type": "Organization",
+          "name": "Zewel Works",
+          "url": "https://www.zewelworks.com"
+        },
+        {
+          "@type": "Organization",
+          "name": "Korakendra Grounds"
+        },
+        {
+          "@type": "Organization",
+          "name": "Strange Productions"
+        }
+      ]
+    }
+  }
+  </script>
+  <link rel="stylesheet" href="responsive.css">
 </head>
-<body data-theme="violet">
+<body class="experience-page" data-theme="violet" data-exp-theme="default">
 
-  <!-- Interactive Background Canvas -->
-  <canvas id="neuroCanvas"></canvas>
+  <!-- Experience Background -->
+  <div class="exp-ambient-layer" id="expAmbientLayer" aria-hidden="true">
+    <div class="exp-aurora exp-aurora-1"></div>
+    <div class="exp-aurora exp-aurora-2"></div>
+    <div class="exp-digital-grid"></div>
+    <div class="exp-mouse-glow" id="expMouseGlow"></div>
+    
+    <div class="exp-floating-shapes">
+      <span class="exp-float-chip chip-1">&lt;/&gt;</span>
+      <span class="exp-float-chip chip-2">{ }</span>
+      <span class="exp-float-chip chip-3">AI</span>
+      <span class="exp-float-chip chip-4">SQL</span>
+    </div>
+  </div>
 
   <!-- Custom Magnetic Cursor -->
-  <div class="cursor-dot" id="cursorDot"></div>
-  <div class="cursor-ring" id="cursorRing"></div>
+  
+  
 
   <!-- Scroll Progress Bar -->
   <div class="scroll-progress" id="scrollProgress"></div>
 
   <!-- Navigation -->
-  <nav class="navbar" id="navbar">
+  <nav class="navbar" id="navbar" aria-label="Main Navigation">
     <div class="container">
       <a href="index.html" class="nav-logo">
         <span class="logo-bracket">&lt;</span>Aagam<span class="logo-dot">.dev</span><span class="logo-bracket">/&gt;</span>
@@ -31,13 +73,13 @@
         <li><a href="about.html" class="nav-link">About</a></li>
         <li><a href="skills.html" class="nav-link">Skills</a></li>
         <li><a href="projects.html" class="nav-link">Projects</a></li>
-        <li><a href="experience.html" class="nav-link active">Experience</a></li>
+        <li><a href="experience.html" class="nav-link nav-exp-btn active" aria-current="page"><svg class="nav-briefcase-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="7" width="20" height="14" rx="2" ry="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg><span>Experience</span></a></li>
         <li><a href="certifications.html" class="nav-link">Certifications</a></li>
         <li><a href="resume.html" class="nav-link">Resume</a></li>
         <li><a href="contact.html" class="nav-link nav-cta">Contact</a></li>
       </ul>
       <div class="nav-actions">
-        <div class="nav-toggle" id="navToggle">
+        <div class="nav-toggle" id="navToggle" role="button" tabindex="0" aria-label="Toggle navigation menu" aria-expanded="false">
           <span></span>
           <span></span>
           <span></span>
@@ -47,132 +89,581 @@
     <div class="nav-overlay" id="navOverlay"></div>
   </nav>
 
-  <main id="mainContent">
+  <main id="mainContent" class="exp-main">
 
-    <!-- Page Header -->
-    <section class="page-header-section">
+    <!-- Experience Hero Section -->
+    <section class="exp-hero" aria-labelledby="expHeroTitle">
       <div class="container">
-        <div class="page-badge reveal">✦ Chronology & Evolution · Experience</div>
-        <h1 class="page-title reveal reveal-delay-1">
-          Engineering <span class="gradient-text">Journey</span>
+        <div class="exp-hero-badge">
+          <span class="exp-pulse-dot" aria-hidden="true"></span>
+          <span>Professional Experience</span>
+        </div>
+
+        <h1 class="exp-hero-title" id="expHeroTitle">
+          My work <span class="exp-hero-accent">experience.</span>
         </h1>
-        <p class="page-subtitle reveal reveal-delay-2">
-          A progression of academic foundations, deep algorithmic practice, system architecture, and real-world project development.
+
+        <div class="exp-role-rotator-wrap" aria-live="polite">
+          <span class="exp-role-prefix">Role Focus:</span>
+          <span class="exp-role-rotator" id="expRoleRotator">Software Developer</span>
+        </div>
+
+        <p class="exp-hero-subtitle">
+          I work across web development, data analysis and e-commerce. Here is what I do at Zewel Works, Korakendra Grounds and Strange Productions.
         </p>
+
+        <!-- Experience Statistics -->
+        <div class="exp-stats-grid">
+          <div class="exp-stat-card">
+            <div class="exp-stat-value" data-exp-count="3">3</div>
+            <div class="exp-stat-label">Organisations</div>
+          </div>
+          <div class="exp-stat-card">
+            <div class="exp-stat-value" data-exp-count="7" data-exp-suffix="+">7+</div>
+            <div class="exp-stat-label">Months of Experience at Zewel Works</div>
+          </div>
+          <div class="exp-stat-card">
+            <div class="exp-stat-value" data-exp-count="3">3</div>
+            <div class="exp-stat-label">Major E-commerce Platforms</div>
+          </div>
+          <div class="exp-stat-card">
+            <div class="exp-stat-value exp-stat-text">Multidisciplinary</div>
+            <div class="exp-stat-label">Technical Expertise</div>
+          </div>
+        </div>
       </div>
     </section>
 
-    <!-- Timeline Section -->
-    <section style="padding: 20px 0 100px;">
+    <!-- Company Selector -->
+    <section class="exp-selector-section" aria-label="Company Theme Switcher">
+      <div class="container">
+        <div class="exp-selector-bar" role="group" aria-label="Select organisation">
+          <button type="button" class="exp-selector-btn active" data-company-target="all" data-theme-target="default" aria-pressed="true">
+            All Organisations
+          </button>
+          <button type="button" class="exp-selector-btn" data-company-target="zewel-works" data-theme-target="zewel" aria-pressed="false">
+            <span class="exp-status-dot"></span>
+            Zewel Works
+          </button>
+          <button type="button" class="exp-selector-btn" data-company-target="korakendra-grounds" data-theme-target="korakendra" aria-pressed="false">
+            <span class="exp-status-dot"></span>
+            Korakendra Grounds
+          </button>
+          <button type="button" class="exp-selector-btn" data-company-target="strange-productions" data-theme-target="strange" aria-pressed="false">
+            <span class="exp-status-dot"></span>
+            Strange Productions
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Detailed Company Experience Cards -->
+    <section class="exp-companies-section" aria-label="Organisations and Roles">
       <div class="container">
 
-        <div class="timeline">
+        <!-- ZEWEL WORKS -->
+        <article class="exp-company-card exp-theme-zewel" id="zewel-works" data-exp-card data-theme-target="zewel">
+          
+          <div class="exp-card-spotlight" aria-hidden="true"></div>
+          <div class="exp-card-inner">
+            <div class="exp-card-header">
+              <div class="exp-card-meta">
+                <div class="exp-status-pill">
+                  <span class="exp-pulse-dot"></span>
+                  <span>Currently Working</span>
+                </div>
+                <span class="exp-duration-pill">7+ Months</span>
+                <span class="exp-industry-pill">Jewellery, Fashion, E-commerce &amp; Retail</span>
+              </div>
+              <h2 class="exp-company-name">Zewel Works</h2>
+              <p class="exp-company-role">E-commerce Management, Digital Marketing &amp; Creative Technology</p>
+              <div class="exp-card-actions">
+                <button type="button" class="btn exp-btn-primary exp-explore-btn" data-expand-card="zewel-details" aria-expanded="false">
+                  <span>Explore Experience</span>
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg>
+                </button>
+                <button type="button" class="btn exp-btn-secondary exp-resp-btn" data-expand-card="zewel-details" aria-expanded="false">
+                  <span>View Responsibilities</span>
+                </button>
+                <a href="https://www.zewelworks.com" target="_blank" rel="noopener noreferrer" class="btn exp-btn-gold">
+                  <span>Visit Zewel Works</span>
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+                </a>
+              </div>
+            </div>
 
-          <!-- Milestone 1 -->
-          <div class="timeline-item reveal reveal-delay-1">
-            <div class="timeline-dot"></div>
-            <div class="timeline-card">
-              <div class="timeline-date">FOUNDATION · ACADEMICS</div>
-              <h3 class="timeline-title">Computer Science Engineering</h3>
-              <div class="timeline-org">Core Degree Curriculum</div>
-              <p class="timeline-desc">
-                Comprehensive training across computational theory, Object-Oriented Programming (OOP), Data Structures & Algorithms, Operating Systems, Computer Networks, and Database Systems.
+            <div class="exp-company-summary">
+              <p>
+                At Zewel Works, I operate at the intersection of technology, creativity, e-commerce and digital marketing. My work involves managing the brand's digital marketplace presence, supporting business operations through structured data management and developing visually compelling content that strengthens its online identity.
+              </p>
+              <p>
+                I manage operations across major Indian e-commerce platforms, including Myntra, Nykaa and AJIO, while contributing to product management, inventory coordination, promotional campaigns and digital marketing initiatives.
+              </p>
+              <p>
+                My creative responsibilities extend to AI-powered image generation, realistic jewellery model photography, advanced image editing, luxury product presentation and premium social media campaigns. By combining emerging technologies with practical business requirements, I contribute to creating a more efficient, visually engaging and technology-driven digital ecosystem for the brand.
               </p>
             </div>
-          </div>
 
-          <!-- Milestone 2 -->
-          <div class="timeline-item reveal reveal-delay-2">
-            <div class="timeline-dot"></div>
-            <div class="timeline-card">
-              <div class="timeline-date">ACHIEVEMENT · 500+ PROBLEMS</div>
-              <h3 class="timeline-title">Algorithmic Problem Solving Mastery</h3>
-              <div class="timeline-org">DSA & Competitive Programming</div>
-              <p class="timeline-desc">
-                Tackled and solved over 500+ data structure and algorithmic challenges across LeetCode and coding platforms, mastering trees, graphs, dynamic programming, recursion, and space-time optimization.
-              </p>
+            <!-- Marketplace Platform Cards -->
+            <div class="zewel-platforms-grid" aria-label="Managed E-commerce Platforms">
+              <div class="zewel-platform-card">
+                <div class="platform-tag">Marketplace 01</div>
+                <h3>Myntra</h3>
+                <p>Catalogue &amp; SKU management, stock reconciliation, and Myntra EORS promotional creatives.</p>
+              </div>
+              <div class="zewel-platform-card">
+                <div class="platform-tag">Marketplace 02</div>
+                <h3>Nykaa</h3>
+                <p>Product listings, structured catalogue organisation, inventory coordination, and brand presentation.</p>
+              </div>
+              <div class="zewel-platform-card">
+                <div class="platform-tag">Marketplace 03</div>
+                <h3>AJIO</h3>
+                <p>Marketplace operations, SKU comparison, stock validation, and promotional campaign support.</p>
+              </div>
+            </div>
+
+            <!-- Expandable Responsibilities -->
+            <div class="exp-expandable-panel" id="zewel-details" hidden>
+              <div class="exp-resp-grid">
+                <div class="exp-resp-block">
+                  <h3>E-commerce &amp; Marketplace Operations</h3>
+                  <ul>
+                    <li>Manage Myntra, Nykaa and AJIO marketplace operations.</li>
+                    <li>Manage product listings, SKUs and catalogue information.</li>
+                    <li>Monitor and coordinate inventory across platforms.</li>
+                    <li>Perform SKU comparison and stock reconciliation.</li>
+                    <li>Support marketplace promotional campaigns.</li>
+                    <li>Maintain structured product and inventory data.</li>
+                    <li>Support digital retail operations and product presentation.</li>
+                  </ul>
+                </div>
+
+                <div class="exp-resp-block">
+                  <h3>Digital Marketing &amp; Brand Development</h3>
+                  <ul>
+                    <li>Manage Instagram marketing initiatives.</li>
+                    <li>Create premium social media content.</li>
+                    <li>Develop festive and seasonal marketing campaigns.</li>
+                    <li>Create Myntra EORS promotional creatives.</li>
+                    <li>Develop visually consistent brand communication.</li>
+                    <li>Create customer engagement and promotional content.</li>
+                    <li>Support digital brand visibility.</li>
+                  </ul>
+                </div>
+
+                <div class="exp-resp-block">
+                  <h3>AI &amp; Creative Technology</h3>
+                  <ul>
+                    <li>Generate premium AI-powered jewellery visuals.</li>
+                    <li>Create realistic jewellery model shoots.</li>
+                    <li>Perform advanced product image editing.</li>
+                    <li>Develop luxury editorial-style product presentations.</li>
+                    <li>Maintain jewellery design accuracy in visual content.</li>
+                    <li>Create innovative visual concepts for marketing campaigns.</li>
+                    <li>Explore AI-assisted creative workflows.</li>
+                  </ul>
+                </div>
+
+                <div class="exp-resp-block">
+                  <h3>Data &amp; Business Operations</h3>
+                  <ul>
+                    <li>Inventory analysis and stock comparison.</li>
+                    <li>Spreadsheet-based data management.</li>
+                    <li>Product identification and SKU validation.</li>
+                    <li>Catalogue organisation.</li>
+                    <li>Structured business data handling.</li>
+                    <li>Supporting operational efficiency through technology.</li>
+                  </ul>
+                </div>
+              </div>
+
+              <div class="exp-skill-tags">
+                <span class="exp-skill-chip">Marketplace Management</span>
+                <span class="exp-skill-chip">Inventory &amp; SKU Reconciliation</span>
+                <span class="exp-skill-chip">AI Image Generation</span>
+                <span class="exp-skill-chip">Instagram &amp; EORS Campaigns</span>
+                <span class="exp-skill-chip">Spreadsheet Data Analysis</span>
+              </div>
             </div>
           </div>
+        </article>
 
-          <!-- Milestone 3 -->
-          <div class="timeline-item reveal reveal-delay-1">
-            <div class="timeline-dot"></div>
-            <div class="timeline-card">
-              <div class="timeline-date">SPECIALIZATION · WEB DEV</div>
-              <h3 class="timeline-title">Full Stack Development Architecture</h3>
-              <div class="timeline-org">Modern Web Technologies</div>
-              <p class="timeline-desc">
-                Engineered interactive web applications with vanilla HTML5, CSS3, modern JavaScript (ES6+), responsive design systems, animations, and frontend state management.
-              </p>
+        <!-- KORAKENDRA GROUNDS -->
+        <article class="exp-company-card exp-theme-korakendra" id="korakendra-grounds" data-exp-card data-theme-target="korakendra">
+          <div class="exp-card-spotlight" aria-hidden="true"></div>
+          <div class="exp-card-inner">
+            <div class="exp-card-header">
+              <div class="exp-card-meta">
+                <div class="exp-status-pill">
+                  <span class="exp-pulse-dot"></span>
+                  <span>Currently Working</span>
+                </div>
+                <span class="exp-industry-pill">Events, Venue Management &amp; Digital Technology</span>
+                <span class="exp-location-pill">Borivali, Mumbai, India</span>
+              </div>
+              <h2 class="exp-company-name">Korakendra Grounds</h2>
+              <p class="exp-company-role">Software Developer &amp; Data Analyst</p>
+              <div class="exp-card-actions">
+                <button type="button" class="btn exp-btn-primary exp-explore-btn" data-expand-card="korakendra-details" aria-expanded="false">
+                  <span>Explore Experience</span>
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg>
+                </button>
+                <button type="button" class="btn exp-btn-secondary exp-resp-btn" data-expand-card="korakendra-details" aria-expanded="false">
+                  <span>View Responsibilities</span>
+                </button>
+              </div>
+            </div>
+
+            <div class="korakendra-showcase-grid">
+              <div class="exp-company-summary">
+                <p>
+                  At Korakendra Grounds, I focus on bridging traditional business operations with modern digital technology. My responsibilities involve website development, data analysis, technical management and the exploration of innovative digital solutions that can improve operational efficiency and customer experience.
+                </p>
+                <p>
+                  My approach combines modern software development principles, interactive user interfaces, structured data management and performance-focused web technologies. I aim to develop digital experiences that are not only visually impressive but also functional, accessible, scalable and aligned with real-world business requirements.
+                </p>
+                <p>
+                  Through technology-driven problem-solving, I contribute to strengthening the organisation's digital presence and identifying opportunities for smarter business operations.
+                </p>
+
+                <div class="holo-tech-cards">
+                  <div class="holo-card">
+                    <span class="holo-label">Geo Node</span>
+                    <strong>India → Mumbai → Borivali</strong>
+                  </div>
+                  <div class="holo-card">
+                    <span class="holo-label">Architecture</span>
+                    <strong>Scalable Web &amp; BI Systems</strong>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Asynchronous 3D Globe -->
+              <div class="korakendra-globe-panel" aria-label="Interactive 3D Globe highlighting India, Mumbai, and Borivali">
+                <canvas id="korakendraGlobeCanvas" width="380" height="380"></canvas>
+                <div class="globe-hud">
+                  <span class="globe-hud-dot"></span>
+                  <span>INDIA &bull; MUMBAI &bull; BORIVALI</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Expandable Responsibilities -->
+            <div class="exp-expandable-panel" id="korakendra-details" hidden>
+              <div class="exp-resp-grid">
+                <div class="exp-resp-block">
+                  <h3>Software Development &amp; Website Engineering</h3>
+                  <ul>
+                    <li>Design and develop modern websites.</li>
+                    <li>Create responsive and interactive interfaces.</li>
+                    <li>Develop visually engaging digital experiences.</li>
+                    <li>Implement advanced website animations.</li>
+                    <li>Improve website loading performance.</li>
+                    <li>Support scalable website architecture.</li>
+                    <li>Develop practical digital solutions for business requirements.</li>
+                  </ul>
+                </div>
+
+                <div class="exp-resp-block">
+                  <h3>Data Analysis &amp; Business Intelligence</h3>
+                  <ul>
+                    <li>Organise and analyse business data.</li>
+                    <li>Identify opportunities for operational improvement.</li>
+                    <li>Explore structured digital reporting solutions.</li>
+                    <li>Support data-driven decision-making.</li>
+                    <li>Develop concepts for interactive dashboards.</li>
+                    <li>Identify potential automation opportunities.</li>
+                  </ul>
+                </div>
+
+                <div class="exp-resp-block">
+                  <h3>Technical Operations</h3>
+                  <ul>
+                    <li>Manage technology-related requirements.</li>
+                    <li>Identify technical improvements.</li>
+                    <li>Support digital transformation initiatives.</li>
+                    <li>Develop innovative website features.</li>
+                    <li>Improve digital accessibility and user experience.</li>
+                    <li>Explore technology-driven venue management solutions.</li>
+                  </ul>
+                </div>
+              </div>
+
+              <div class="exp-skill-tags">
+                <span class="exp-skill-chip">Software Development</span>
+                <span class="exp-skill-chip">Data Analysis</span>
+                <span class="exp-skill-chip">Responsive UI/UX</span>
+                <span class="exp-skill-chip">Performance Optimisation</span>
+                <span class="exp-skill-chip">Digital Transformation</span>
+              </div>
             </div>
           </div>
+        </article>
 
-          <!-- Milestone 4 -->
-          <div class="timeline-item reveal reveal-delay-2">
-            <div class="timeline-dot"></div>
-            <div class="timeline-card">
-              <div class="timeline-date">DATA & BACKEND · SQL</div>
-              <h3 class="timeline-title">Data Analytics & Relational Databases</h3>
-              <div class="timeline-org">SQL, MySQL & DBMS</div>
-              <p class="timeline-desc">
-                Designed optimized relational schemas, normalized datasets, built complex queries, analytical aggregation, and explored insights from high-dimensional datasets.
+        <!-- STRANGE PRODUCTIONS -->
+        <article class="exp-company-card exp-theme-strange" id="strange-productions" data-exp-card data-theme-target="strange">
+          <div class="strange-cinema-grain" aria-hidden="true"></div>
+          <div class="exp-card-spotlight" aria-hidden="true"></div>
+          <div class="exp-card-inner">
+            <div class="exp-card-header">
+              <div class="exp-card-meta">
+                <div class="exp-status-pill">
+                  <span class="exp-pulse-dot"></span>
+                  <span>Currently Working</span>
+                </div>
+                <span class="exp-industry-pill">Creative Production &amp; Digital Technology</span>
+              </div>
+              <h2 class="exp-company-name">Strange Productions</h2>
+              <p class="exp-company-role">Web Developer &amp; Technical Operations</p>
+              <div class="exp-card-actions">
+                <button type="button" class="btn exp-btn-primary exp-explore-btn" data-expand-card="strange-details" aria-expanded="false">
+                  <span>Explore Experience</span>
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg>
+                </button>
+                <button type="button" class="btn exp-btn-secondary exp-resp-btn" data-expand-card="strange-details" aria-expanded="false">
+                  <span>View Responsibilities</span>
+                </button>
+              </div>
+            </div>
+
+            <div class="exp-company-summary">
+              <p>
+                At Strange Productions, I contribute to building a strong digital foundation through modern website development, technical operations and creative technology solutions. My work focuses on translating creative ideas into functional digital experiences while ensuring that the organisation's online presence reflects its professional identity.
+              </p>
+              <p>
+                By combining modern web technologies, responsive design principles, performance optimisation and interactive interfaces, I aim to create digital platforms that are visually engaging, technically reliable and adaptable to evolving business requirements. My responsibilities also involve supporting technology-related operations and identifying opportunities where digital innovation can enhance creative workflows.
               </p>
             </div>
-          </div>
 
-          <!-- Milestone 5 -->
-          <div class="timeline-item reveal reveal-delay-1">
-            <div class="timeline-dot"></div>
-            <div class="timeline-card">
-              <div class="timeline-date">PROJECT · INNOVATION</div>
-              <h3 class="timeline-title">CodeBot AI Development</h3>
-              <div class="timeline-org">Developer Tools & Intelligent Systems</div>
-              <p class="timeline-desc">
-                Architected CodeBot, an AI-powered coding assistant engineered to assist developers with syntax debugging, refactoring, and real-time algorithmic explanations.
-              </p>
+            <!-- Expandable Responsibilities -->
+            <div class="exp-expandable-panel" id="strange-details" hidden>
+              <div class="exp-resp-grid">
+                <div class="exp-resp-block">
+                  <h3>Website Development</h3>
+                  <ul>
+                    <li>Develop modern and responsive websites.</li>
+                    <li>Create interactive digital experiences.</li>
+                    <li>Build visually engaging website interfaces.</li>
+                    <li>Support website maintenance and improvements.</li>
+                    <li>Implement modern web development technologies.</li>
+                    <li>Optimise website performance.</li>
+                    <li>Ensure cross-device compatibility.</li>
+                  </ul>
+                </div>
+
+                <div class="exp-resp-block">
+                  <h3>Technical Management</h3>
+                  <ul>
+                    <li>Manage technology-related requirements.</li>
+                    <li>Support technical operations.</li>
+                    <li>Identify practical digital solutions.</li>
+                    <li>Improve website functionality.</li>
+                    <li>Support the organisation's digital presence.</li>
+                    <li>Explore automation and workflow improvements.</li>
+                  </ul>
+                </div>
+
+                <div class="exp-resp-block">
+                  <h3>Creative Technology</h3>
+                  <ul>
+                    <li>Develop cinematic website experiences.</li>
+                    <li>Implement creative motion design.</li>
+                    <li>Explore interactive storytelling techniques.</li>
+                    <li>Combine creative concepts with technical execution.</li>
+                    <li>Develop professional digital interfaces.</li>
+                  </ul>
+                </div>
+              </div>
+
+              <div class="exp-skill-tags">
+                <span class="exp-skill-chip">Web Development</span>
+                <span class="exp-skill-chip">Creative Motion Design</span>
+                <span class="exp-skill-chip">Technical Operations</span>
+                <span class="exp-skill-chip">Interactive Storytelling</span>
+                <span class="exp-skill-chip">Cross-Device Performance</span>
+              </div>
             </div>
           </div>
+        </article>
 
-          <!-- Milestone 6 -->
-          <div class="timeline-item reveal reveal-delay-2">
-            <div class="timeline-dot"></div>
-            <div class="timeline-card">
-              <div class="timeline-date">INTERACTIVE · GRAPHICS</div>
-              <h3 class="timeline-title">Interactive Canvas & Game Systems</h3>
-              <div class="timeline-org">Physics Engines & Web Audio</div>
-              <p class="timeline-desc">
-                Engineered 60fps arcade web games and visual simulation engines utilizing pure HTML5 Canvas, mathematical vector physics, and native Web Audio API synthesis.
-              </p>
-            </div>
-          </div>
+      </div>
+    </section>
 
+    <!-- Career Timeline -->
+    <section class="exp-timeline-section" id="career-timeline" aria-labelledby="timelineHeading">
+      <div class="container">
+        <div class="section-header">
+          <div class="section-badge">Career Timeline</div>
+          <h2 class="section-title" id="timelineHeading">Organisations &amp; Roles</h2>
         </div>
 
-        <!-- Career Vision Card -->
-        <div style="max-width: 860px; margin: 60px auto 0; background: var(--bg-card); border: 1px solid var(--border-glow); border-radius: var(--radius-xl); padding: 40px; text-align: center;" class="reveal">
-          <div class="section-label">✦ Current Focus & Future Horizon</div>
-          <h2 style="font-family: var(--font-display); font-size: 2rem; margin: 16px 0;">
-            Where I'm <span class="gradient-text">Headed Next</span>
-          </h2>
-          <p style="color: var(--text-secondary); line-height: 1.8; max-width: 680px; margin: 0 auto 30px;">
-            Actively seeking Software Engineer and Full Stack Developer roles where I can contribute to mission-critical products, collaborate with world-class engineering teams, and build scalable systems that make a lasting difference.
+        <div class="exp-timeline" id="expTimeline">
+          <div class="exp-timeline-line" aria-hidden="true">
+            <div class="exp-timeline-progress" id="expTimelineProgress"></div>
+          </div>
+
+          <div class="exp-tl-item exp-tl-zewel" data-theme-target="zewel">
+            <div class="exp-tl-node"><span class="exp-pulse-dot"></span></div>
+            <div class="exp-tl-card">
+              <div class="exp-tl-top">
+                <span class="exp-status-pill"><span class="exp-pulse-dot"></span> Currently Working</span>
+                <span class="exp-duration-pill">7+ Months</span>
+              </div>
+              <h3>Zewel Works</h3>
+              <p class="exp-tl-role">E-commerce Management, Digital Marketing &amp; Creative Technology</p>
+              <p class="exp-tl-desc">Managing Myntra, Nykaa, and AJIO marketplace operations, structured SKU/inventory data, Instagram &amp; EORS campaigns, and AI-powered jewellery visuals.</p>
+              <button type="button" class="exp-tl-toggle" data-tl-toggle aria-expanded="false">Show key highlights</button>
+              <div class="exp-tl-extra" hidden>
+                <p><strong>Key Skills:</strong> Marketplace Management, Inventory &amp; SKU Reconciliation, AI Image Generation, Digital Marketing, Spreadsheet Data Management.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="exp-tl-item exp-tl-korakendra" data-theme-target="korakendra">
+            <div class="exp-tl-node"><span class="exp-pulse-dot"></span></div>
+            <div class="exp-tl-card">
+              <div class="exp-tl-top">
+                <span class="exp-status-pill"><span class="exp-pulse-dot"></span> Currently Working</span>
+                <span class="exp-industry-pill">Borivali, Mumbai</span>
+              </div>
+              <h3>Korakendra Grounds</h3>
+              <p class="exp-tl-role">Software Developer &amp; Data Analyst</p>
+              <p class="exp-tl-desc">Bridging traditional venue operations with modern website engineering, responsive UI/UX, structured business data analysis, and digital transformation.</p>
+              <button type="button" class="exp-tl-toggle" data-tl-toggle aria-expanded="false">Show key highlights</button>
+              <div class="exp-tl-extra" hidden>
+                <p><strong>Key Skills:</strong> Software Development, Web Engineering, Data Analysis, Business Intelligence, Technical Operations.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="exp-tl-item exp-tl-strange" data-theme-target="strange">
+            <div class="exp-tl-node"><span class="exp-pulse-dot"></span></div>
+            <div class="exp-tl-card">
+              <div class="exp-tl-top">
+                <span class="exp-status-pill"><span class="exp-pulse-dot"></span> Currently Working</span>
+                <span class="exp-industry-pill">Creative Production</span>
+              </div>
+              <h3>Strange Productions</h3>
+              <p class="exp-tl-role">Web Developer &amp; Technical Operations</p>
+              <p class="exp-tl-desc">Building responsive, cinematic web experiences, supporting technical operations, and combining creative storytelling with reliable engineering.</p>
+              <button type="button" class="exp-tl-toggle" data-tl-toggle aria-expanded="false">Show key highlights</button>
+              <div class="exp-tl-extra" hidden>
+                <p><strong>Key Skills:</strong> Web Development, Creative Motion Design, Technical Management, Performance Optimisation.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Skills I use at work -->
+    <section class="exp-skills-section" id="skills-ecosystem" aria-labelledby="skillsEcoHeading">
+      <div class="container">
+        <div class="section-header">
+          <div class="section-badge">Capabilities</div>
+          <h2 class="section-title" id="skillsEcoHeading">Skills I use at work</h2>
+        </div>
+
+        <div class="exp-eco-filters" role="group" aria-label="Filter skill categories">
+          <button type="button" class="exp-eco-filter active" data-eco-filter="all">All Capabilities</button>
+          <button type="button" class="exp-eco-filter" data-eco-filter="development">Development</button>
+          <button type="button" class="exp-eco-filter" data-eco-filter="business">Business &amp; E-commerce</button>
+          <button type="button" class="exp-eco-filter" data-eco-filter="ai">AI &amp; Creativity</button>
+          <button type="button" class="exp-eco-filter" data-eco-filter="marketing">Marketing</button>
+          <button type="button" class="exp-eco-filter" data-eco-filter="data">Data &amp; Technology</button>
+        </div>
+
+        <div class="exp-eco-grid">
+          <div class="exp-eco-card" data-eco-cat="development">
+            <h3>Development</h3>
+            <ul class="exp-eco-list">
+              <li>Web Development</li>
+              <li>Software Development</li>
+              <li>Responsive Design</li>
+              <li>UI/UX Design</li>
+              <li>Performance Optimisation</li>
+            </ul>
+          </div>
+
+          <div class="exp-eco-card" data-eco-cat="business">
+            <h3>Business &amp; E-commerce</h3>
+            <ul class="exp-eco-list">
+              <li>Marketplace Management</li>
+              <li>Inventory Management</li>
+              <li>SKU Management</li>
+              <li>Product Catalogue Management</li>
+              <li>Digital Operations</li>
+            </ul>
+          </div>
+
+          <div class="exp-eco-card" data-eco-cat="ai">
+            <h3>Artificial Intelligence &amp; Creativity</h3>
+            <ul class="exp-eco-list">
+              <li>AI Image Generation</li>
+              <li>Image Editing</li>
+              <li>Creative Technology</li>
+              <li>Visual Content Development</li>
+              <li>Product Photography Concepts</li>
+            </ul>
+          </div>
+
+          <div class="exp-eco-card" data-eco-cat="marketing">
+            <h3>Marketing</h3>
+            <ul class="exp-eco-list">
+              <li>Social Media Marketing</li>
+              <li>Digital Marketing</li>
+              <li>Brand Communication</li>
+              <li>Campaign Development</li>
+            </ul>
+          </div>
+
+          <div class="exp-eco-card" data-eco-cat="data">
+            <h3>Data &amp; Technology</h3>
+            <ul class="exp-eco-list">
+              <li>Data Analysis</li>
+              <li>Spreadsheet Management</li>
+              <li>Technical Operations</li>
+              <li>Business Data Management</li>
+              <li>Digital Transformation</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Final Call-to-Action -->
+    <section class="exp-cta-section" aria-labelledby="expCtaHeading">
+      <div class="container">
+        <div class="exp-cta-box">
+          <h2 id="expCtaHeading">Interested in working together?</h2>
+          <p>
+            I enjoy building websites, working with data and finding practical ways to improve business operations. You can see my projects, read my resume or get in touch.
           </p>
-          <div style="display: flex; gap: 16px; justify-content: center; flex-wrap: wrap;">
-            <a href="contact.html" class="btn btn-primary">
-              <span>Connect With Me</span>
+          <div class="exp-cta-buttons">
+            <a href="projects.html" class="btn btn-primary">
+              <span>Explore My Projects</span>
               <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="9 18 15 12 9 6"/></svg>
             </a>
-            <a href="skills.html" class="btn btn-secondary">
-              <span>Explore Tech Arsenal ⚡</span>
+            <a href="contact.html" class="btn btn-secondary">
+              <span>Get In Touch</span>
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="9 18 15 12 9 6"/></svg>
+            </a>
+            <a href="resume.html" class="btn btn-secondary">
+              <span>View My Resume</span>
               <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="9 18 15 12 9 6"/></svg>
             </a>
           </div>
         </div>
-
       </div>
     </section>
 
   </main>
+
+  <!-- Back to Top Button -->
+  <button type="button" class="exp-back-to-top" id="expBackToTop" aria-label="Back to top">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="18 15 12 9 6 15"/></svg>
+  </button>
 
   <!-- Footer -->
   <footer class="footer">
@@ -180,7 +671,7 @@
       <div class="footer-content">
         <div class="footer-logo">Aagam.dev</div>
         <p class="footer-text">
-          Designed & built with <span class="heart">♥</span> by Aagam Lodaria
+          Built by Aagam Lodaria
         </p>
         <div class="footer-links">
           <a href="index.html">Home</a>

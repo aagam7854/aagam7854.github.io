@@ -1,17 +1,12 @@
-/* ==========================================================
-   AAGAM LODARIA - PORTFOLIO WEBSITE
-   Hyperspace Transitions, Neural Canvas, Audio Synth, 3D Tilt,
-   Cyber Terminal CLI & Multi-Theme Engine
-   ========================================================== */
+/* Portfolio interactions */
 
 document.addEventListener('DOMContentLoaded', () => {
   let countersAnimated = false;
   const statNumbers = document.querySelectorAll('.hero-stat-number');
 
-  // ==========================================
-  // 1. NATIVE WEB AUDIO API SYNTHESIZER
+  // Audio controls
   // (Zero external audio files needed!)
-  // ==========================================
+
   let audioCtx = null;
   let soundEnabled = false;
 
@@ -27,7 +22,7 @@ document.addEventListener('DOMContentLoaded', () => {
     }
   }
 
-  function playHoverBlip() {
+  function playHoverSound() {
     if (!soundEnabled || !audioCtx) return;
     try {
       const osc = audioCtx.createOscillator();
@@ -44,7 +39,7 @@ document.addEventListener('DOMContentLoaded', () => {
     } catch (e) {}
   }
 
-  function playClickLaser() {
+  function playClickSound() {
     if (!soundEnabled || !audioCtx) return;
     try {
       const osc = audioCtx.createOscillator();
@@ -61,7 +56,7 @@ document.addEventListener('DOMContentLoaded', () => {
     } catch (e) {}
   }
 
-  function playWarpWhoosh() {
+  function playTransitionSound() {
     if (!soundEnabled || !audioCtx) return;
     try {
       const osc = audioCtx.createOscillator();
@@ -80,7 +75,7 @@ document.addEventListener('DOMContentLoaded', () => {
     } catch (e) {}
   }
 
-  function playTerminalBeep() {
+  function playIntroSound() {
     if (!soundEnabled || !audioCtx) return;
     try {
       const osc = audioCtx.createOscillator();
@@ -101,13 +96,12 @@ document.addEventListener('DOMContentLoaded', () => {
     soundEnabled = !soundEnabled;
     updateSoundUI();
     if (soundEnabled) {
-      playClickLaser();
+      playClickSound();
     }
   }
 
-  // ==========================================
-  // 15. DYNAMIC INTERACTIVE SKILLS (TAB SWITCHING, SEARCH & MODAL)
-  // ==========================================
+  // Dynamic interactive skills (tab switching, search & modal)
+
   const skillFilterBar = document.getElementById('skillFilterBar');
   const skillCategories = document.querySelectorAll('.skill-category');
   const skillSearchInput = document.getElementById('skillSearchInput');
@@ -190,7 +184,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const filterBtns = skillFilterBar.querySelectorAll('.filter-btn');
     filterBtns.forEach(btn => {
       btn.addEventListener('click', () => {
-        playClickLaser();
+        playClickSound();
         const cat = btn.getAttribute('data-category');
         if (skillSearchInput && skillSearchInput.value) {
           skillSearchInput.value = '';
@@ -214,7 +208,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
     if (skillSearchClear) {
       skillSearchClear.addEventListener('click', () => {
-        playClickLaser();
+        playClickSound();
         skillSearchInput.value = '';
         skillSearchClear.style.display = 'none';
         showSkillCategory(activeCategory);
@@ -224,7 +218,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
     if (resetSkillSearchBtn) {
       resetSkillSearchBtn.addEventListener('click', () => {
-        playClickLaser();
+        playClickSound();
         skillSearchInput.value = '';
         if (skillSearchClear) skillSearchClear.style.display = 'none';
         showSkillCategory('languages');
@@ -252,10 +246,8 @@ document.addEventListener('DOMContentLoaded', () => {
   if (navSoundBtn) navSoundBtn.addEventListener('click', toggleSound);
   if (dockSoundBtn) dockSoundBtn.addEventListener('click', toggleSound);
 
+  // Interactive background neural canvas
 
-  // ==========================================
-  // 2. INTERACTIVE BACKGROUND NEURAL CANVAS
-  // ==========================================
   const neuroCanvas = document.getElementById('neuroCanvas');
   const ctx = neuroCanvas ? neuroCanvas.getContext('2d') : null;
   let width = neuroCanvas ? (neuroCanvas.width = window.innerWidth) : window.innerWidth;
@@ -345,7 +337,7 @@ document.addEventListener('DOMContentLoaded', () => {
     particles.push(new Particle());
   }
 
-  function renderNeuro() {
+  function drawBackground() {
     if (!ctx) return;
     ctx.clearRect(0, 0, width, height);
 
@@ -377,9 +369,9 @@ document.addEventListener('DOMContentLoaded', () => {
       p.draw();
     });
 
-    requestAnimationFrame(renderNeuro);
+    requestAnimationFrame(drawBackground);
   }
-  if (neuroCanvas && ctx) renderNeuro();
+  if (neuroCanvas && ctx) drawBackground();
 
   window.addEventListener('mousemove', (e) => {
     mouse.x = e.clientX;
@@ -387,10 +379,8 @@ document.addEventListener('DOMContentLoaded', () => {
     mouse.moved = true;
   });
 
+  // Pointer feedback
 
-  // ==========================================
-  // 3. DYNAMIC FLUID MAGNETIC CURSOR
-  // ==========================================
   const cursorDot = document.getElementById('cursorDot');
   const cursorRing = document.getElementById('cursorRing');
 
@@ -415,7 +405,7 @@ document.addEventListener('DOMContentLoaded', () => {
     }
     requestAnimationFrame(renderCursorRing);
   }
-  renderCursorRing();
+  if (cursorRing) renderCursorRing();
 
   // Hover detection for magnetic cursor
   const interactiveElements = document.querySelectorAll(
@@ -425,7 +415,7 @@ document.addEventListener('DOMContentLoaded', () => {
   interactiveElements.forEach(el => {
     el.addEventListener('mouseenter', () => {
       if (cursorRing) cursorRing.classList.add('hover-active');
-      playHoverBlip();
+      playHoverSound();
     });
     el.addEventListener('mouseleave', () => {
       if (cursorRing) cursorRing.classList.remove('hover-active');
@@ -434,7 +424,8 @@ document.addEventListener('DOMContentLoaded', () => {
 
   // Click shockwave ripple
   window.addEventListener('click', (e) => {
-    playClickLaser();
+    playClickSound();
+    if (!cursorRing) return;
     const ripple = document.createElement('div');
     ripple.className = 'click-ripple';
     ripple.style.left = `${e.clientX}px`;
@@ -443,10 +434,8 @@ document.addEventListener('DOMContentLoaded', () => {
     setTimeout(() => ripple.remove(), 600);
   });
 
+  // Home introduction
 
-  // ==========================================
-  // 4. HYPERSPACE CYBER-GATE INTRO SEQUENCER
-  // ==========================================
   const introScreen = document.getElementById('introScreen');
   const introTextWrapper = document.getElementById('introTextWrapper');
   const introLetters = document.querySelectorAll('.intro-letter');
@@ -480,10 +469,10 @@ document.addEventListener('DOMContentLoaded', () => {
       lastFrameTime = now;
     }
     if (introScreen && !introScreen.classList.contains('phase-exit')) {
-      requestAnimationFrame(updateFps);
+      if (introFps && introScreen && introScreen.style.display !== 'none') requestAnimationFrame(updateFps);
     }
   }
-  requestAnimationFrame(updateFps);
+  if (introFps && introScreen && introScreen.style.display !== 'none') requestAnimationFrame(updateFps);
 
   // Scrambler text decoding effect
   function scrambleText(element, finalText, duration = 1200) {
@@ -521,7 +510,7 @@ document.addEventListener('DOMContentLoaded', () => {
     introLetters.forEach((letter, idx) => {
       const t = setTimeout(() => {
         letter.classList.add('animate');
-        playTerminalBeep();
+        playIntroSound();
       }, 350 + idx * 85);
       introTimeouts.push(t);
     });
@@ -555,6 +544,7 @@ document.addEventListener('DOMContentLoaded', () => {
     warpSpeed = false;
 
     if (introScreen) {
+      introScreen.classList.add('phase-exit');
       introScreen.style.pointerEvents = 'none';
       introScreen.style.display = 'none';
     }
@@ -568,7 +558,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
   // Start sequence if on home page
   if (introScreen) {
-    startIntroSequence();
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) exitIntro(); else startIntroSequence();
   } else {
     animateCounters();
   }
@@ -585,6 +575,7 @@ document.addEventListener('DOMContentLoaded', () => {
       document.body.classList.add('intro-active');
 
       introScreen.style.display = 'flex';
+      introScreen.style.pointerEvents = '';
       introScreen.classList.remove('phase-exit');
       if (introShockwave) introShockwave.classList.remove('trigger');
 
@@ -604,10 +595,8 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
+  // Hero typing effect
 
-  // ==========================================
-  // 5. HERO TYPING EFFECT
-  // ==========================================
   const typedTextEl = document.getElementById('typedText');
   const roles = [
     'Software Engineer',
@@ -648,10 +637,8 @@ document.addEventListener('DOMContentLoaded', () => {
   }
   typeEffect();
 
+  // Card hover
 
-  // ==========================================
-  // 6. 3D SPOTLIGHT REFLECTION & TILT ON CARDS
-  // ==========================================
   const tiltCards = document.querySelectorAll('.portal-card, .skill-category, .about-detail-item, .project-card');
 
   tiltCards.forEach(card => {
@@ -667,10 +654,10 @@ document.addEventListener('DOMContentLoaded', () => {
       // 3D perspective rotation
       const centerX = rect.width / 2;
       const centerY = rect.height / 2;
-      const rotateX = ((y - centerY) / centerY) * -6;
-      const rotateY = ((x - centerX) / centerX) * 6;
+      const rotateX = ((y - centerY) / centerY) * -1.5;
+      const rotateY = ((x - centerX) / centerX) * 1.5;
 
-      card.style.transform = `perspective(1000px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) translateY(-6px)`;
+      card.style.transform = `perspective(1000px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) translateY(-2px)`;
     });
 
     card.addEventListener('mouseleave', () => {
@@ -678,10 +665,8 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   });
 
+  // Hero orbiting badges 3d parallax
 
-  // ==========================================
-  // 7. HERO ORBITING BADGES 3D PARALLAX
-  // ==========================================
   const heroPhotoWrapper = document.getElementById('heroPhotoWrapper');
   const orbitBadges = document.querySelectorAll('.orbit-badge');
 
@@ -697,12 +682,7 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
-
-  // ==========================================
-  // 8. STATS COUNTER ANIMATION
-  // ==========================================
-
-
+  // Stats counter animation
 
   function animateCounters() {
     if (countersAnimated) return;
@@ -729,10 +709,8 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
+  // Navbar & scroll progress
 
-  // ==========================================
-  // 9. NAVBAR & SCROLL PROGRESS
-  // ==========================================
   const navbar = document.getElementById('navbar');
   const scrollProgress = document.getElementById('scrollProgress');
 
@@ -792,12 +770,12 @@ document.addEventListener('DOMContentLoaded', () => {
   const navOverlay = document.getElementById('navOverlay');
 
   function toggleMobileNav() {
-    if (navToggle) navToggle.classList.toggle('active');
+    if (navToggle) { navToggle.classList.toggle('active'); navToggle.setAttribute('aria-expanded', String(navToggle.classList.contains('active'))); }
     if (navLinks) navLinks.classList.toggle('active');
     if (navOverlay) navOverlay.classList.toggle('active');
   }
 
-  if (navToggle) navToggle.addEventListener('click', toggleMobileNav);
+  if (navToggle) { navToggle.addEventListener('click', toggleMobileNav); navToggle.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); toggleMobileNav(); } }); }
   if (navOverlay) navOverlay.addEventListener('click', toggleMobileNav);
   document.querySelectorAll('.nav-link, .nav-dropdown-link').forEach(link => {
     link.addEventListener('click', () => {
@@ -841,10 +819,8 @@ document.addEventListener('DOMContentLoaded', () => {
     revealElements.forEach(el => revealObserver.observe(el));
   }
 
+  // Theme preferences
 
-  // ==========================================
-  // 10. MULTI-THEME NEBULA SWITCHER
-  // ==========================================
   const dockThemeBtn = document.getElementById('dockThemeBtn');
   const themeDropdown = document.getElementById('themeDropdown');
   const dockThemeLabel = document.getElementById('dockThemeLabel');
@@ -865,7 +841,7 @@ document.addEventListener('DOMContentLoaded', () => {
       opt.classList.toggle('active', opt.getAttribute('data-theme') === theme);
     });
     try { localStorage.setItem('aagam_theme', theme); } catch (e) {}
-    playClickLaser();
+    playClickSound();
   }
 
   if (dockThemeBtn && themeDropdown) {
@@ -895,10 +871,8 @@ document.addEventListener('DOMContentLoaded', () => {
     setTheme(savedTheme);
   }
 
+  // Matrix code rain (easter egg engine)
 
-  // ==========================================
-  // 11. MATRIX CODE RAIN (Easter Egg Engine)
-  // ==========================================
   const matrixCanvas = document.getElementById('matrixCanvas');
   const mCtx = matrixCanvas ? matrixCanvas.getContext('2d') : null;
   let matrixActive = false;
@@ -946,10 +920,8 @@ document.addEventListener('DOMContentLoaded', () => {
     }, 33);
   }
 
+  // Interactive cyber terminal (cli)
 
-  // ==========================================
-  // 12. INTERACTIVE CYBER TERMINAL (CLI)
-  // ==========================================
   const terminalModal = document.getElementById('terminalModal');
   const dockTerminalBtn = document.getElementById('dockTerminalBtn');
   const termCloseBtn = document.getElementById('termCloseBtn');
@@ -959,7 +931,7 @@ document.addEventListener('DOMContentLoaded', () => {
   function openTerminal() {
     if (terminalModal) {
       terminalModal.classList.add('open');
-      playClickLaser();
+      playClickSound();
       if (termInput) setTimeout(() => termInput.focus(), 100);
     }
   }
@@ -967,7 +939,7 @@ document.addEventListener('DOMContentLoaded', () => {
   function closeTerminal() {
     if (terminalModal) {
       terminalModal.classList.remove('open');
-      playClickLaser();
+      playClickSound();
     }
   }
 
@@ -1061,7 +1033,7 @@ document.addEventListener('DOMContentLoaded', () => {
         const rawInput = termInput.value.trim();
         if (!rawInput) return;
 
-        playTerminalBeep();
+        playIntroSound();
 
         // Echo command
         const cmdLine = document.createElement('div');
@@ -1082,8 +1054,8 @@ document.addEventListener('DOMContentLoaded', () => {
             'projects': 'projects.html',
             'project': 'projects.html',
             'codebot': 'projects.html',
-            'experience': 'projects.html',
-            'journey': 'projects.html',
+            'experience': 'experience.html',
+            'journey': 'experience.html',
             'resume': 'resume.html',
             'cv': 'resume.html',
             'contact': 'contact.html'
@@ -1138,17 +1110,15 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
+  // Contact form submission
 
-  // ==========================================
-  // 13. CONTACT FORM SUBMISSION
-  // ==========================================
   const contactForm = document.getElementById('contactForm');
   const formSubmit = document.getElementById('formSubmit');
 
   if (contactForm && formSubmit) {
     contactForm.addEventListener('submit', (e) => {
       e.preventDefault();
-      playClickLaser();
+      playClickSound();
 
       const originalHTML = formSubmit.innerHTML;
       formSubmit.innerHTML = `
@@ -1178,16 +1148,14 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
+  // 1-click copy email to clipboard
 
-  // ==========================================
-  // 14. 1-CLICK COPY EMAIL TO CLIPBOARD
-  // ==========================================
   const copyEmailBtn = document.getElementById('copyEmailBtn');
   if (copyEmailBtn) {
     copyEmailBtn.addEventListener('click', () => {
       const email = copyEmailBtn.getAttribute('data-email') || 'aagam7854@gmail.com';
       navigator.clipboard.writeText(email).then(() => {
-        playClickLaser();
+        playClickSound();
         const origText = copyEmailBtn.innerHTML;
         copyEmailBtn.innerHTML = '<span>✓ Copied!</span>';
         copyEmailBtn.style.borderColor = '#10b981';
@@ -1228,7 +1196,7 @@ document.addEventListener('DOMContentLoaded', () => {
     if (skillModalBackdrop) {
       skillModalBackdrop.classList.add('active');
       document.body.style.overflow = 'hidden';
-      playWarpWhoosh();
+      playTransitionSound();
     }
   }
 
@@ -1236,7 +1204,7 @@ document.addEventListener('DOMContentLoaded', () => {
     if (skillModalBackdrop) {
       skillModalBackdrop.classList.remove('active');
       document.body.style.overflow = '';
-      playClickLaser();
+      playClickSound();
     }
   }
 
@@ -1258,10 +1226,8 @@ document.addEventListener('DOMContentLoaded', () => {
     }
   });
 
+  // Synth pad experiment (lab.html)
 
-  // ==========================================
-  // 16. SYNTH PAD EXPERIMENT (lab.html)
-  // ==========================================
   const synthPadBtns = document.querySelectorAll('.synth-pad-btn');
   synthPadBtns.forEach(pad => {
     pad.addEventListener('click', () => {
@@ -1289,10 +1255,8 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   });
 
+  // Playable arcade mini-game (quantum pulse)
 
-  // ==========================================
-  // 17. PLAYABLE ARCADE MINI-GAME (Quantum Pulse)
-  // ==========================================
   const gameCanvas = document.getElementById('gameCanvas');
   const gameOverlay = document.getElementById('gameOverlay');
   const gameOverlayTitle = document.getElementById('gameOverlayTitle');
@@ -1370,7 +1334,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
     function startArcadeGame() {
       initAudio();
-      playWarpWhoosh();
+      playTransitionSound();
       score = 0;
       enemies = [];
       items = [];
@@ -1384,7 +1348,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
     function gameOver() {
       gameActive = false;
-      playClickLaser();
+      playClickSound();
       if (score > highScore) {
         highScore = score;
         localStorage.setItem('aagam_game_highscore', highScore);
@@ -1479,7 +1443,7 @@ document.addEventListener('DOMContentLoaded', () => {
           createSparks(it.x, it.y, '#34d399');
           items.splice(i, 1);
           score += 25;
-          playHoverBlip();
+          playHoverSound();
           if (gameScoreEl) gameScoreEl.textContent = score;
           continue;
         }
@@ -1517,9 +1481,8 @@ document.addEventListener('DOMContentLoaded', () => {
     }
   }
 
-  // ==========================================
-  // 16. 3D INTERACTIVE STARFIELD & WIREFRAME
-  // ==========================================
+  // Hero background
+
   const hero3dCanvas = document.getElementById('hero3dCanvas');
   if (hero3dCanvas) {
     const hCtx = hero3dCanvas.getContext('2d');
@@ -1593,7 +1556,7 @@ document.addEventListener('DOMContentLoaded', () => {
         const cy = hH / 2;
         const fov = 420;
 
-        // 1. Depth-projected 3D starfield
+        // Depth-projected 3d starfield
         for (let i = 0; i < stars.length; i++) {
           const s = stars[i];
           s.z -= 1.2;
@@ -1613,7 +1576,7 @@ document.addEventListener('DOMContentLoaded', () => {
           hCtx.fillRect(sx, sy, size, size);
         }
 
-        // 2. Rotating 3D Icosahedron wireframe
+        // Rotating 3d icosahedron wireframe
         rotX += 0.0028 + (targetTiltX - rotX) * 0.005;
         rotY += 0.0042 + (targetTiltY - rotY) * 0.005;
 
@@ -1657,7 +1620,7 @@ document.addEventListener('DOMContentLoaded', () => {
           hCtx.fill();
         }
 
-        // 3. Occasional shooting stars
+        // Occasional shooting stars
         spawnShootingStar();
         for (let i = shootingStars.length - 1; i >= 0; i--) {
           const st = shootingStars[i];
@@ -1679,6 +1642,477 @@ document.addEventListener('DOMContentLoaded', () => {
       requestAnimationFrame(drawHero3D);
     }
     requestAnimationFrame(drawHero3D);
+  }
+
+  // Next-gen experience page interactivity
+
+  const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const isFinePointer = window.matchMedia('(pointer: fine)').matches;
+
+  // Subtle magnetic effect for Experience nav & CTA buttons on desktop
+  if (isFinePointer && !prefersReducedMotion) {
+    document.querySelectorAll('.nav-exp-btn, .btn-exp-hero').forEach(btn => {
+      btn.addEventListener('mousemove', (e) => {
+        const rect = btn.getBoundingClientRect();
+        const dx = (e.clientX - rect.left - rect.width / 2) * 0.16;
+        const dy = (e.clientY - rect.top - rect.height / 2) * 0.16;
+        btn.style.transform = `translate(${dx}px, ${dy}px)`;
+      });
+      btn.addEventListener('mouseleave', () => {
+        btn.style.transform = '';
+      });
+    });
+  }
+
+  if (document.body.classList.contains('experience-page')) {
+    // Rotating role headline
+    const roleEl = document.getElementById('expRoleRotator');
+    const expRoles = [
+      'Software Developer',
+      'Data Analyst',
+      'E-commerce Specialist',
+      'Creative Technologist',
+      'Digital Marketing Professional',
+      'AI-Powered Visual Creator',
+      'Web Developer'
+    ];
+    let expRoleIdx = 0;
+    if (roleEl && !prefersReducedMotion) {
+      setInterval(() => {
+        roleEl.classList.add('is-switching');
+        setTimeout(() => {
+          expRoleIdx = (expRoleIdx + 1) % expRoles.length;
+          roleEl.textContent = expRoles[expRoleIdx];
+          roleEl.classList.remove('is-switching');
+        }, 250);
+      }, 2600);
+    }
+
+    // Mouse-responsive lighting on page & cards
+    const expMouseGlow = document.getElementById('expMouseGlow');
+    if (isFinePointer && !prefersReducedMotion) {
+      window.addEventListener('mousemove', (e) => {
+        if (expMouseGlow) {
+          expMouseGlow.style.setProperty('--mx', `${e.clientX}px`);
+          expMouseGlow.style.setProperty('--my', `${e.clientY}px`);
+        }
+      }, { passive: true });
+
+      document.querySelectorAll('[data-exp-card]').forEach(card => {
+        card.addEventListener('mousemove', (e) => {
+          const rect = card.getBoundingClientRect();
+          const x = e.clientX - rect.left;
+          const y = e.clientY - rect.top;
+          card.style.setProperty('--card-mx', `${x}px`);
+          card.style.setProperty('--card-my', `${y}px`);
+          const rx = ((y / rect.height) - 0.5) * -3;
+          const ry = ((x / rect.width) - 0.5) * 3;
+          card.style.transform = `perspective(1200px) rotateX(${rx}deg) rotateY(${ry}deg)`;
+        });
+        card.addEventListener('mouseleave', () => {
+          card.style.transform = '';
+        });
+      });
+    }
+
+    // Company selector, dynamic theme switching & deep links
+    const selectorBtns = document.querySelectorAll('.exp-selector-btn');
+    const companyCards = document.querySelectorAll('[data-exp-card]');
+
+    function setExpTheme(themeName) {
+      document.body.setAttribute('data-exp-theme', themeName || 'default');
+    }
+
+    function selectCompany(targetId, themeName, shouldScroll) {
+      setExpTheme(themeName);
+      selectorBtns.forEach(b => {
+        const active = b.getAttribute('data-company-target') === targetId;
+        b.classList.toggle('active', active);
+        b.setAttribute('aria-pressed', active ? 'true' : 'false');
+      });
+
+      companyCards.forEach(c => {
+        if (targetId === 'all') {
+          c.classList.remove('is-dimmed');
+        } else {
+          c.classList.toggle('is-dimmed', c.id !== targetId);
+        }
+      });
+
+      if (targetId !== 'all') {
+        const targetEl = document.getElementById(targetId);
+        if (targetEl) {
+          const expandBtn = targetEl.querySelector('.exp-explore-btn');
+          const panelId = expandBtn ? expandBtn.getAttribute('data-expand-card') : null;
+          if (panelId) {
+            toggleExpandPanel(panelId, true);
+          }
+          if (shouldScroll) {
+            targetEl.scrollIntoView({ behavior: prefersReducedMotion ? 'auto' : 'smooth', block: 'start' });
+          }
+          if (window.location.hash !== `#${targetId}`) {
+            history.pushState(null, '', `#${targetId}`);
+          }
+        }
+      } else if (shouldScroll && window.location.hash) {
+        history.pushState(null, '', window.location.pathname);
+      }
+    }
+
+    selectorBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        selectCompany(
+          btn.getAttribute('data-company-target'),
+          btn.getAttribute('data-theme-target'),
+          true
+        );
+      });
+    });
+
+    // Expandable responsibilities & details
+    function toggleExpandPanel(panelId, forceOpen) {
+      const panel = document.getElementById(panelId);
+      if (!panel) return;
+      const isCurrentlyHidden = panel.hasAttribute('hidden');
+      const shouldOpen = typeof forceOpen === 'boolean' ? forceOpen : isCurrentlyHidden;
+
+      if (shouldOpen) {
+        panel.removeAttribute('hidden');
+      } else {
+        panel.setAttribute('hidden', '');
+      }
+
+      document.querySelectorAll(`[data-expand-card="${panelId}"]`).forEach(btn => {
+        btn.setAttribute('aria-expanded', shouldOpen ? 'true' : 'false');
+        if (btn.classList.contains('exp-explore-btn')) {
+          const span = btn.querySelector('span');
+          if (span) span.textContent = shouldOpen ? 'Hide Details' : 'Explore Experience';
+        }
+      });
+    }
+
+    document.querySelectorAll('[data-expand-card]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const panelId = btn.getAttribute('data-expand-card');
+        toggleExpandPanel(panelId);
+        const parentCard = btn.closest('[data-exp-card]');
+        if (parentCard) {
+          setExpTheme(parentCard.getAttribute('data-theme-target'));
+        }
+      });
+    });
+
+    // Timeline item toggles
+    document.querySelectorAll('[data-tl-toggle]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const card = btn.closest('.exp-tl-card');
+        const extra = card ? card.querySelector('.exp-tl-extra') : null;
+        if (!extra) return;
+        const open = extra.hasAttribute('hidden');
+        if (open) {
+          extra.removeAttribute('hidden');
+          btn.textContent = 'Hide highlights';
+          btn.setAttribute('aria-expanded', 'true');
+        } else {
+          extra.setAttribute('hidden', '');
+          btn.textContent = 'Show key highlights';
+          btn.setAttribute('aria-expanded', 'false');
+        }
+      });
+    });
+
+    // Deep link handling (load + browser back/forward)
+    function syncFromHash() {
+      const hash = window.location.hash.replace('#', '');
+      const hashThemes = {
+        'zewel-works': 'zewel',
+        'korakendra-grounds': 'korakendra',
+        'strange-productions': 'strange'
+      };
+      if (hash && hashThemes[hash]) {
+        selectCompany(hash, hashThemes[hash], true);
+      } else if (!hash) { selectCompany('all', 'default', false); }
+    }
+    syncFromHash();
+    window.addEventListener('hashchange', syncFromHash);
+    window.addEventListener('popstate', syncFromHash);
+
+    // Skills ecosystem filter
+    const ecoFilters = document.querySelectorAll('.exp-eco-filter');
+    const ecoCards = document.querySelectorAll('.exp-eco-card');
+    ecoFilters.forEach(fBtn => {
+      fBtn.addEventListener('click', () => {
+        const cat = fBtn.getAttribute('data-eco-filter');
+        ecoFilters.forEach(b => b.classList.toggle('active', b === fBtn));
+        ecoCards.forEach(c => {
+          const match = cat === 'all' || c.getAttribute('data-eco-cat') === cat;
+          c.classList.toggle('is-hidden', !match);
+        });
+      });
+    });
+
+    // Progressive timeline scroll & back-to-top
+    const timelineEl = document.getElementById('expTimeline');
+    const timelineProgress = document.getElementById('expTimelineProgress');
+    const backToTopBtn = document.getElementById('expBackToTop');
+
+    function onExpScroll() {
+      if (backToTopBtn) {
+        backToTopBtn.classList.toggle('visible', window.scrollY > 420);
+      }
+      if (timelineEl && timelineProgress) {
+        const rect = timelineEl.getBoundingClientRect();
+        const viewH = window.innerHeight;
+        const total = rect.height;
+        const passed = Math.min(Math.max(viewH * 0.7 - rect.top, 0), total);
+        const pct = total > 0 ? Math.round((passed / total) * 100) : 0;
+        timelineProgress.style.height = `${pct}%`;
+      }
+    }
+    window.addEventListener('scroll', onExpScroll, { passive: true });
+    onExpScroll();
+
+    if (backToTopBtn) {
+      backToTopBtn.addEventListener('click', () => {
+        window.scrollTo({ top: 0, behavior: prefersReducedMotion ? 'auto' : 'smooth' });
+      });
+    }
+
+    // Lightweight ambient particles canvas for experience page
+    const expBgCanvas = document.getElementById('expBgCanvas');
+    if (expBgCanvas && !prefersReducedMotion) {
+      const eCtx = expBgCanvas.getContext('2d');
+      let eW = 0, eH = 0;
+      const count = window.innerWidth < 768 ? 24 : 50;
+      const pts = [];
+
+      function resizeExpBg() {
+        eW = expBgCanvas.width = window.innerWidth;
+        eH = expBgCanvas.height = window.innerHeight;
+      }
+      resizeExpBg();
+      window.addEventListener('resize', resizeExpBg);
+
+      for (let i = 0; i < count; i++) {
+        pts.push({
+          x: Math.random() * eW,
+          y: Math.random() * eH,
+          vx: (Math.random() - 0.5) * 0.35,
+          vy: (Math.random() - 0.5) * 0.35,
+          r: Math.random() * 1.8 + 0.8
+        });
+      }
+
+      function renderExpBg() {
+        if (!document.hidden && eCtx) {
+          eCtx.clearRect(0, 0, eW, eH);
+          const theme = document.body.getAttribute('data-exp-theme');
+          const color = theme === 'zewel'
+            ? 'rgba(212, 175, 55, 0.45)'
+            : theme === 'korakendra'
+              ? 'rgba(56, 189, 248, 0.45)'
+              : theme === 'strange'
+                ? 'rgba(192, 132, 252, 0.45)'
+                : 'rgba(96, 165, 250, 0.38)';
+          eCtx.fillStyle = color;
+          for (let i = 0; i < pts.length; i++) {
+            const p = pts[i];
+            p.x += p.vx;
+            p.y += p.vy;
+            if (p.x < 0) p.x = eW;
+            if (p.x > eW) p.x = 0;
+            if (p.y < 0) p.y = eH;
+            if (p.y > eH) p.y = 0;
+            eCtx.beginPath();
+            eCtx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+            eCtx.fill();
+          }
+        }
+        requestAnimationFrame(renderExpBg);
+      }
+      requestAnimationFrame(renderExpBg);
+    }
+
+    // Zewel works champagne-gold particles (pauses off-screen)
+    const zewelCanvas = document.getElementById('zewelGoldCanvas');
+    if (zewelCanvas && !prefersReducedMotion) {
+      const zCtx = zewelCanvas.getContext('2d');
+      let zVisible = false;
+      let zW = 0, zH = 0;
+      const zPts = Array.from({ length: window.innerWidth < 768 ? 14 : 26 }, () => ({
+        x: Math.random(),
+        y: Math.random(),
+        vy: -(0.0004 + Math.random() * 0.0007),
+        r: Math.random() * 1.8 + 0.7,
+        a: Math.random() * 0.55 + 0.2
+      }));
+
+      function resizeZewel() {
+        const parent = zewelCanvas.parentElement;
+        zW = zewelCanvas.width = parent ? parent.clientWidth : 600;
+        zH = zewelCanvas.height = parent ? parent.clientHeight : 400;
+      }
+      resizeZewel();
+      window.addEventListener('resize', resizeZewel);
+
+      const zObs = new IntersectionObserver((entries) => {
+        zVisible = entries[0].isIntersecting;
+      }, { threshold: 0.05 });
+      zObs.observe(zewelCanvas);
+
+      function renderZewel() {
+        if (zVisible && !document.hidden && zCtx) {
+          zCtx.clearRect(0, 0, zW, zH);
+          for (let i = 0; i < zPts.length; i++) {
+            const p = zPts[i];
+            p.y += p.vy;
+            if (p.y < 0) { p.y = 1; p.x = Math.random(); }
+            zCtx.fillStyle = `rgba(230, 198, 116, ${p.a})`;
+            zCtx.beginPath();
+            zCtx.arc(p.x * zW, p.y * zH, p.r, 0, Math.PI * 2);
+            zCtx.fill();
+          }
+        }
+        requestAnimationFrame(renderZewel);
+      }
+      requestAnimationFrame(renderZewel);
+    }
+
+    // Korakendra grounds asynchronous interactive 3d globe (india -> mumbai -> borivali)
+    const globeCanvas = document.getElementById('korakendraGlobeCanvas');
+    if (globeCanvas) {
+      let globeRunning = false;
+      let globeStarted = false;
+
+      function initKorakendraGlobe() {
+        if (globeStarted) return;
+        globeStarted = true;
+        const gCtx = globeCanvas.getContext('2d');
+        if (!gCtx) return;
+
+        const W = globeCanvas.width;
+        const H = globeCanvas.height;
+        const cx = W / 2;
+        const cy = H / 2;
+        const R = W * 0.36;
+        let lonOffset = -1.25; // Centers near India (72.8E)
+        let pulsePhase = 0;
+
+        // Geographic coordinates (lat, lon in radians)
+        const deg = Math.PI / 180;
+        const indiaCenter = { lat: 21.0 * deg, lon: 78.0 * deg };
+        const mumbaiNode = { lat: 19.07 * deg, lon: 72.87 * deg };
+        const borivaliNode = { lat: 19.23 * deg, lon: 72.85 * deg };
+
+        function project(lat, lon, offset) {
+          const l = lon + offset;
+          const x = Math.cos(lat) * Math.sin(l);
+          const y = -Math.sin(lat);
+          const z = Math.cos(lat) * Math.cos(l);
+          return { x: cx + x * R, y: cy + y * R, z };
+        }
+
+        function drawGlobeFrame() {
+          if (globeRunning && !document.hidden) {
+            gCtx.clearRect(0, 0, W, H);
+            if (!prefersReducedMotion) {
+              lonOffset += 0.004;
+              pulsePhase += 0.06;
+            }
+
+            // Outer atmosphere ring
+            gCtx.strokeStyle = 'rgba(56, 189, 248, 0.35)';
+            gCtx.lineWidth = 1.5;
+            gCtx.beginPath();
+            gCtx.arc(cx, cy, R, 0, Math.PI * 2);
+            gCtx.stroke();
+
+            // Latitude lines
+            gCtx.strokeStyle = 'rgba(56, 189, 248, 0.14)';
+            gCtx.lineWidth = 1;
+            for (let latDeg = -60; latDeg <= 60; latDeg += 30) {
+              const lat = latDeg * deg;
+              gCtx.beginPath();
+              let started = false;
+              for (let lonDeg = -180; lonDeg <= 180; lonDeg += 10) {
+                const p = project(lat, lonDeg * deg, lonOffset);
+                if (p.z > 0) {
+                  if (!started) { gCtx.moveTo(p.x, p.y); started = true; }
+                  else { gCtx.lineTo(p.x, p.y); }
+                } else {
+                  started = false;
+                }
+              }
+              gCtx.stroke();
+            }
+
+            // Longitude lines
+            for (let lonDeg = 0; lonDeg < 180; lonDeg += 30) {
+              const lon = lonDeg * deg;
+              gCtx.beginPath();
+              let started = false;
+              for (let latDeg = -90; latDeg <= 90; latDeg += 10) {
+                const p = project(latDeg * deg, lon, lonOffset);
+                if (p.z > 0) {
+                  if (!started) { gCtx.moveTo(p.x, p.y); started = true; }
+                  else { gCtx.lineTo(p.x, p.y); }
+                } else {
+                  started = false;
+                }
+              }
+              gCtx.stroke();
+            }
+
+            // India -> Mumbai -> Borivali nodes & arc
+            const pIndia = project(indiaCenter.lat, indiaCenter.lon, lonOffset);
+            const pMumbai = project(mumbaiNode.lat, mumbaiNode.lon, lonOffset);
+            const pBorivali = project(borivaliNode.lat, borivaliNode.lon, lonOffset);
+
+            if (pIndia.z > 0 && pMumbai.z > 0) {
+              gCtx.strokeStyle = 'rgba(34, 211, 238, 0.8)';
+              gCtx.lineWidth = 1.6;
+              gCtx.beginPath();
+              gCtx.moveTo(pIndia.x, pIndia.y);
+              gCtx.quadraticCurveTo((pIndia.x + pMumbai.x) / 2, Math.min(pIndia.y, pMumbai.y) - 18, pMumbai.x, pMumbai.y);
+              gCtx.stroke();
+            }
+
+            if (pBorivali.z > 0) {
+              const pulseR = 5 + Math.sin(pulsePhase) * 3;
+              gCtx.strokeStyle = 'rgba(34, 211, 238, 0.7)';
+              gCtx.lineWidth = 1.4;
+              gCtx.beginPath();
+              gCtx.arc(pBorivali.x, pBorivali.y, pulseR, 0, Math.PI * 2);
+              gCtx.stroke();
+
+              gCtx.fillStyle = '#22d3ee';
+              gCtx.beginPath();
+              gCtx.arc(pBorivali.x, pBorivali.y, 3.2, 0, Math.PI * 2);
+              gCtx.fill();
+
+              gCtx.fillStyle = '#e0f2fe';
+              gCtx.font = '600 11px monospace';
+              gCtx.fillText('Borivali, Mumbai', pBorivali.x + 10, pBorivali.y - 6);
+            }
+          }
+          requestAnimationFrame(drawGlobeFrame);
+        }
+        requestAnimationFrame(drawGlobeFrame);
+      }
+
+      // Lazy/async initialization only when scrolled near viewport
+      const globeObs = new IntersectionObserver((entries) => {
+        globeRunning = entries[0].isIntersecting;
+        if (globeRunning && !globeStarted) {
+          if ('requestIdleCallback' in window) {
+            requestIdleCallback(initKorakendraGlobe, { timeout: 300 });
+          } else {
+            setTimeout(initKorakendraGlobe, 50);
+          }
+        }
+      }, { threshold: 0.05 });
+      globeObs.observe(globeCanvas);
+    }
   }
 
 });
