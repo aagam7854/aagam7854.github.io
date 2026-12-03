@@ -599,11 +599,21 @@ document.addEventListener('DOMContentLoaded', () => {
 
   const typedTextEl = document.getElementById('typedText');
   const roles = [
-    'Software Engineer',
-    'Full Stack Developer',
-    'Data Analyst',
-    'Creative Problem Solver',
-    'Curious Technologist'
+    'Software Engineering',
+    'Full Stack Development',
+    'Data Analytics',
+    'Generative AI & LLM Engineering',
+    'AI & Machine Learning',
+    'Data Science',
+    'Data Engineering',
+    'Cloud Engineering',
+    'Cybersecurity',
+    'Software Architecture',
+    'MLOps',
+    'DevOps Engineering',
+    'Site Reliability Engineering (SRE)',
+    'Backend Engineering',
+    'Blockchain Development'
   ];
   let roleIndex = 0;
   let charIndex = 0;
@@ -970,7 +980,7 @@ document.addEventListener('DOMContentLoaded', () => {
     ],
     about: () => [
       '✦ IDENTITY: Aagam Lodaria',
-      '✦ ROLES: Software Engineer · Full Stack Developer',
+      '✦ FOCUS: Software Engineering · AI · Data · Cloud',
       '✦ BIO: Passionate about technology, scalable systems, and building digital experiences that provide real value.',
       '✦ PHILOSOPHY: "Stay curious, keep building, and never stop growing."',
       '  (Type "goto about" to open full page)'
@@ -1006,7 +1016,7 @@ document.addEventListener('DOMContentLoaded', () => {
       '📬 DIRECT CONTACT CHANNELS:',
       '  Email:    aagam7854@gmail.com',
       '  LinkedIn: https://www.linkedin.com/in/aagam-lodaria-b747863a8',
-      '  Status:   Open to Software Engineer & Developer Opportunities',
+      '  Status:   Open to technology and engineering opportunities',
       '  (Type "goto contact" to open contact console)'
     ],
     matrix: () => {
@@ -1668,14 +1678,22 @@ document.addEventListener('DOMContentLoaded', () => {
     // Rotating role headline
     const roleEl = document.getElementById('expRoleRotator');
     const expRoles = [
-      'Software Developer',
-      'Data Analyst',
-      'E-commerce Specialist',
-      'Creative Technologist',
-      'Digital Marketing Professional',
-      'AI-Powered Visual Creator',
-      'Web Developer'
-    ];
+    'Software Engineering',
+    'Full Stack Development',
+    'Data Analytics',
+    'Generative AI & LLM Engineering',
+    'AI & Machine Learning',
+    'Data Science',
+    'Data Engineering',
+    'Cloud Engineering',
+    'Cybersecurity',
+    'Software Architecture',
+    'MLOps',
+    'DevOps Engineering',
+    'Site Reliability Engineering (SRE)',
+    'Backend Engineering',
+    'Blockchain Development'
+  ];
     let expRoleIdx = 0;
     if (roleEl && !prefersReducedMotion) {
       setInterval(() => {
